@@ -999,7 +999,14 @@
               "spatial_resolution": 60,
               "data_type": "uint16",
               "scale": 0.0001,
-              "offset": -0.1
+              "offset": -0.1,
+              "statistics": {
+                "minimum": 20.0,
+                "maximum": 12503.0,
+                "mean": 4401.3806,
+                "stddev": 2535.1875,
+                "valid_percent": 10.47
+              }
             }
           ]
         },
@@ -1047,7 +1054,14 @@
               "spatial_resolution": 10,
               "data_type": "uint16",
               "scale": 0.0001,
-              "offset": -0.1
+              "offset": -0.1,
+              "statistics": {
+                "minimum": 94.0,
+                "maximum": 12832.0,
+                "mean": 4301.6244,
+                "stddev": 2550.6333,
+                "valid_percent": 10.44
+              }
             }
           ]
         },
@@ -1095,7 +1109,14 @@
               "spatial_resolution": 10,
               "data_type": "uint16",
               "scale": 0.0001,
-              "offset": -0.1
+              "offset": -0.1,
+              "statistics": {
+                "minimum": 468.0,
+                "maximum": 12808.0,
+                "mean": 4210.6338,
+                "stddev": 2555.21,
+                "valid_percent": 10.44
+              }
             }
           ]
         },
@@ -1143,7 +1164,14 @@
               "spatial_resolution": 10,
               "data_type": "uint16",
               "scale": 0.0001,
-              "offset": -0.1
+              "offset": -0.1,
+              "statistics": {
+                "minimum": 714.0,
+                "maximum": 13064.0,
+                "mean": 4195.1018,
+                "stddev": 2631.1011,
+                "valid_percent": 10.44
+              }
             }
           ]
         },
@@ -1191,7 +1219,14 @@
               "spatial_resolution": 20,
               "data_type": "uint16",
               "scale": 0.0001,
-              "offset": -0.1
+              "offset": -0.1,
+              "statistics": {
+                "minimum": 1055.0,
+                "maximum": 13461.0,
+                "mean": 4325.9761,
+                "stddev": 2753.5397,
+                "valid_percent": 10.44
+              }
             }
           ]
         },
@@ -1239,7 +1274,14 @@
               "spatial_resolution": 20,
               "data_type": "uint16",
               "scale": 0.0001,
-              "offset": -0.1
+              "offset": -0.1,
+              "statistics": {
+                "minimum": 1049.0,
+                "maximum": 13084.0,
+                "mean": 4217.8146,
+                "stddev": 2675.2166,
+                "valid_percent": 10.44
+              }
             }
           ]
         },
@@ -1287,7 +1329,14 @@
               "spatial_resolution": 20,
               "data_type": "uint16",
               "scale": 0.0001,
-              "offset": -0.1
+              "offset": -0.1,
+              "statistics": {
+                "minimum": 1054.0,
+                "maximum": 12911.0,
+                "mean": 4174.1214,
+                "stddev": 2635.1413,
+                "valid_percent": 10.44
+              }
             }
           ]
         },
@@ -1335,7 +1384,14 @@
               "spatial_resolution": 10,
               "data_type": "uint16",
               "scale": 0.0001,
-              "offset": -0.1
+              "offset": -0.1,
+              "statistics": {
+                "minimum": 849.0,
+                "maximum": 13464.0,
+                "mean": 4267.0272,
+                "stddev": 2735.9409,
+                "valid_percent": 10.44
+              }
             }
           ]
         },
@@ -1383,7 +1439,14 @@
               "spatial_resolution": 20,
               "data_type": "uint16",
               "scale": 0.0001,
-              "offset": -0.1
+              "offset": -0.1,
+              "statistics": {
+                "minimum": 1051.0,
+                "maximum": 12792.0,
+                "mean": 4140.0998,
+                "stddev": 2604.7949,
+                "valid_percent": 10.44
+              }
             }
           ]
         },
@@ -1431,7 +1494,14 @@
               "spatial_resolution": 60,
               "data_type": "uint16",
               "scale": 0.0001,
-              "offset": -0.1
+              "offset": -0.1,
+              "statistics": {
+                "minimum": 108.0,
+                "maximum": 15875.0,
+                "mean": 5204.0984,
+                "stddev": 3572.9283,
+                "valid_percent": 10.47
+              }
             }
           ]
         },
@@ -1479,7 +1549,14 @@
               "spatial_resolution": 20,
               "data_type": "uint16",
               "scale": 0.0001,
-              "offset": -0.1
+              "offset": -0.1,
+              "statistics": {
+                "minimum": 1053.0,
+                "maximum": 8463.0,
+                "mean": 3676.7116,
+                "stddev": 1950.0283,
+                "valid_percent": 10.44
+              }
             }
           ]
         },
@@ -1527,7 +1604,14 @@
               "spatial_resolution": 20,
               "data_type": "uint16",
               "scale": 0.0001,
-              "offset": -0.1
+              "offset": -0.1,
+              "statistics": {
+                "minimum": 1034.0,
+                "maximum": 6446.0,
+                "mean": 3281.0548,
+                "stddev": 1490.5755,
+                "valid_percent": 10.44
+              }
             }
           ]
         },
@@ -1566,7 +1650,14 @@
               "spatial_resolution": 20,
               "data_type": "uint16",
               "scale": 0.001,
-              "offset": 0
+              "offset": 0,
+              "statistics": {
+                "minimum": 130.0,
+                "maximum": 148.0,
+                "mean": 139.3201,
+                "stddev": 5.2952,
+                "valid_percent": 10.44
+              }
             }
           ]
         },
@@ -1606,7 +1697,14 @@
               "data_type": "uint16",
               "unit": "cm",
               "scale": 0.001,
-              "offset": 0
+              "offset": 0,
+              "statistics": {
+                "minimum": 403.0,
+                "maximum": 960.0,
+                "mean": 959.9902,
+                "stddev": 1.9578,
+                "valid_percent": 10.44
+              }
             }
           ]
         },
