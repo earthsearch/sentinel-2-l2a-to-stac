@@ -36,6 +36,21 @@ used by this project.
 - Band `eo:center_wavelength` / `eo:full_width_half_max` now come from the
   per-satellite (S2A, S2B, S2C) spectral tables on SentiWiki instead of one
   shared set of values.
+- STAC 1.1 Items use standard fields in place of several `s2:` properties:
+  - `s2:generation_time` → `processing:datetime`. The processing extension
+    is now declared at v1.3.0 (the first version defining that field)
+    instead of the v1.1.0 that stactask adds.
+  - `s2:snow_ice_percentage` → `eo:snow_cover`.
+  - The 11 scene-classification `s2:*_percentage` fields → a `statistics`
+    object keyed by class name (e.g. `s2:water_percentage` →
+    `statistics.water`).
+
+  `v1_output: true` Items are unaffected: the downgrade maps these back to
+  their `s2:*` names and the processing extension back to v1.1.0.
+- The "newer than existing" check compares `processing:datetime`, falling
+  back to `s2:generation_time` for Items written before this release. A
+  missing, null, or non-string value is treated as oldest.
+
 
 ## [v2026.09.30]
 
