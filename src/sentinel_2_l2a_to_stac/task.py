@@ -397,8 +397,7 @@ class Sentinel2ToStac(Task):
             roles=["thumbnail"],
             title=THUMBNAIL_TITLE,
         )
-        item.assets[THUMBNAIL_ASSET_NAME] = asset
-        asset.set_owner(item)
+        item.add_asset(THUMBNAIL_ASSET_NAME, asset)
         return item
 
     def check_assets_in_bucket(self, item: Item, bucket_filenames: set[str]) -> None:
@@ -426,8 +425,6 @@ class Sentinel2ToStac(Task):
         keys is never consulted, which is what makes an extra doc-only asset a
         no-op.
         """
-        # pystac 2.0: re-parent first. Idempotent.
-        _set_asset_owners(item)
         doc_assets = existing_stac_doc.get("assets", {})
         for key, asset in item.assets.items():
             fext = FileExtension.ext(asset, add_if_missing=True)
@@ -992,11 +989,6 @@ def lambda_handler(
     event: dict[str, Any], context: dict[str, Any] = {}
 ) -> dict[str, Any]:
     return Sentinel2ToStac.handler(payload=event)
-
-
-def _set_asset_owners(item: Item) -> None:
-    for asset in item.assets.values():
-        asset.set_owner(item)
 
 
 if __name__ == "__main__":
