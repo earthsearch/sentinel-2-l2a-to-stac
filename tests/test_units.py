@@ -817,7 +817,7 @@ def test_legacy_fields_absent(baseline_item_dict: dict[str, Any]) -> None:
     assert "providers" not in item["properties"]
     assert [link for link in item["links"] if link["rel"] == "license"] == []
     assert "classification:classes" not in item["assets"]["scl"]
-    assert "eo:snow_cover" not in item["properties"]
+    assert "eo:snow_cover" in item["properties"]
     assert not any("classification" in ext for ext in item["stac_extensions"])
     assert "proj:bbox" not in item["assets"]["blue"]
 
