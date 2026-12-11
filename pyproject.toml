@@ -109,6 +109,9 @@ dev = [
     "ruff>=0.16.5",
     "types-requests>=2.33.0.20260712",
 ]
+docs = [
+    "mkdocs-material>=9.8.2",
+]
 
 [build-system]
 requires = ["hatchling"]
