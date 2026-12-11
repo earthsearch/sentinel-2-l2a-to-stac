@@ -1,0 +1,26 @@
+site_name: Sentinel-2 L2A to STAC
+site_description: Documentation for the Sentinel-2 L2A to STAC Cirrus task
+repo_url: https://github.com/earthsearch/sentinel-2-l2a-to-stac
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - content.code.copy
+    - content.action.edit
+
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 2-3
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+nav:
+  - Home: index.md
+  - Release notes:
+      - releases/index.md
+      - Unreleased: releases/unreleased.md
+      - v2026.09.30: releases/v2026.09.30.md
