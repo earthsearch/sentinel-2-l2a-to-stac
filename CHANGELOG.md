@@ -56,6 +56,16 @@ used by this project.
   (where ESA renamed it `CAST_SHADOW_PERCENTAGE`). STAC 1.1 Items carry
   `statistics.dark_features` (baseline ≤ 05.10) or `statistics.cast_shadow`
   (≥ 05.11); `v1_output` Items carry both as `s2:dark_features_percentage`.
+- Depend on released pystac 1.16.0, with core and extension packages pinned
+  exactly, instead of a git-pinned pystac 2.0 dev commit. STAC 1.1 `bands`
+  handling is isolated in `bands.py` until pystac ships native bands. Output
+  is unchanged.
+
+### Removed
+
+- `git` from the Docker build image (no longer needed without a git
+  dependency).
+- The `LayoutTemplate` and asset-owner workarounds for pystac 2.0 dev bugs.
 
 ## [v2026.09.30]
 
