@@ -1,14 +1,34 @@
-site_name: Sentinel-2 L2A to STAC
+site_name: Earth Search Sentinel-2 L2A to STAC
 site_description: Documentation for the Sentinel-2 L2A to STAC Cirrus task
 repo_url: https://github.com/earthsearch/sentinel-2-l2a-to-stac
 edit_uri: edit/main/docs/
 
 theme:
   name: material
+  logo: assets/earth-search-logo.svg
+  favicon: assets/favicon.png
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
   features:
     - navigation.sections
     - content.code.copy
     - content.action.edit
+
+extra_css:
+  - stylesheets/extra.css
 
 markdown_extensions:
   - tables

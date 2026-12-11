@@ -1,0 +1,44 @@
+/* Earth Search theme: navy header, green accent. Colours from the Earth Search logo. */
+:root {
+  --es-navy: #0f172a;
+  --es-green: #6cc24a;
+  --es-green-dark: #2f7a18; /* readable on white */
+}
+
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: var(--es-navy);
+  --md-primary-fg-color--light: #1e293b;
+  --md-primary-fg-color--dark: #020617;
+  --md-accent-fg-color: var(--es-green-dark);
+  --md-accent-fg-color--transparent: rgba(47, 122, 24, 0.1);
+  --md-typeset-a-color: var(--es-green-dark);
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 222;
+  --md-primary-fg-color: var(--es-navy);
+  --md-accent-fg-color: var(--es-green);
+  --md-accent-fg-color--transparent: rgba(108, 194, 74, 0.1);
+  --md-typeset-a-color: var(--es-green);
+}
+
+/* Wordmark is wide; give it room in the header. */
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  height: 1.3rem;
+  width: auto;
+}
+
+/* Green rule under the header. */
+.md-header {
+  border-bottom: 3px solid var(--es-green);
+}
+
+/* Table header and code block accents. */
+.md-typeset table:not([class]) th {
+  background-color: var(--md-primary-fg-color);
+  color: #fff;
+}
+.md-typeset .highlight {
+  border-left: 3px solid var(--es-green);
+}
