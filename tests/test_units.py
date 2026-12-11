@@ -41,8 +41,8 @@ from sentinel_2_l2a_to_stac.cogify import (
     CogFile,
     FileInfo,
     cogify,
-    read_statistics,
     make_thumbnail,
+    read_statistics,
 )
 from sentinel_2_l2a_to_stac.constants import (
     ALTERNATE_ASSETS_EXT,
