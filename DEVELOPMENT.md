@@ -15,7 +15,7 @@ uv run pytest                                 # fast offline suite (same as CI)
 uv run sentinel-2-l2a-to-stac payload.json --local   # local run, no upload
 ```
 
-See the [Testing](README.md#testing) section of the README for fixtures and the
+See the [Testing](CONTRIBUTING.md#testing) section of CONTRIBUTING.md for fixtures and the
 opt-in network suites.
 
 ## Deployment
