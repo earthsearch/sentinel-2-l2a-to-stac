@@ -1,14 +1,16 @@
 # Unreleased: changes since v2026.09.30
 
-The next release changes the shape of both Items and the Collection:
+The next release changes the shape of both Items and the Collection. Each section below separates breaking changes (fields removed, moved or narrowed, which may require client updates) from non-breaking changes (additions and refinements):
 
 [TOC]
 
 ---
 
-## Items Updates
+## Item Updates
 
-### `s2:*` properties replaced by standard fields
+### Breaking changes
+
+#### `s2:*` properties replaced by standard fields
 
 The processing time, the snow percentage and the 11 scene-classification percentages now use standard STAC fields. Every class percentage goes into one `statistics` object, keyed by the class name without the `s2:` prefix or the `_percentage` suffix.
 
@@ -63,7 +65,7 @@ Next release:
 
 These `s2:*` properties are unchanged: `s2:tile_id`, `s2:processing_baseline`, `s2:product_uri`, `s2:product_type`, `s2:datatake_id`, `s2:datatake_type`, `s2:datastrip_id` and `s2:reflectance_conversion_factor`.
 
-### Dark-features / cast-shadow percentage
+#### Dark-features / cast-shadow percentage
 
 Items now carry one of these two keys, depending on the baseline:
 
@@ -72,7 +74,7 @@ Items now carry one of these two keys, depending on the baseline:
 | 05.10 or earlier | `statistics.dark_features` |
 | 05.11 or later | `statistics.cast_shadow` |
 
-### Asset hrefs are HTTPS, with S3 as an alternate
+#### Asset hrefs are HTTPS, with S3 as an alternate
 
 Every asset's `href` is now the bucket's public HTTPS URL. The `s3://` URI moves to `alternate.s3.href`, following the [Alternate Assets extension](https://github.com/stac-extensions/alternate-assets) v1.2.0, which is added to `stac_extensions`.
 
@@ -103,7 +105,9 @@ Next release:
 }
 ```
 
-### Pixel statistics on band assets
+### Non-breaking changes
+
+#### Pixel statistics on band assets
 
 The 12 reflectance bands, `aot` and `wvp` carry a `statistics` object, computed from the COG. The values are raw digital numbers, before `raster:scale` and `raster:offset` are applied. For example, the mean below is 6732.5665 × 0.0001 − 0.1 ≈ 0.573 reflectance.
 
@@ -123,7 +127,7 @@ The 12 reflectance bands, `aot` and `wvp` carry a `statistics` object, computed 
 }
 ```
 
-### Band wavelengths and widths are per satellite
+#### Band wavelengths and widths are per satellite
 
 `eo:center_wavelength` and `eo:full_width_half_max` now come from the SentiWiki spectral tables for the satellite that captured the scene (S2A, S2B or S2C), not from one shared set of values. The [full table](#band-values-by-satellite) is below.
 
@@ -149,7 +153,7 @@ Next release (S2A):
 }
 ```
 
-### Extension Version Changes
+#### Extension Version Changes
 
 **Changed.**
 
@@ -183,7 +187,9 @@ Next release:
 
 ## Collection Updates
 
-### `summaries.bands` replaced by top-level `bands`
+### Breaking changes
+
+#### `summaries.bands` replaced by top-level `bands`
 
 The band list is now the STAC 1.1 top-level `bands` array. Wavelength and width are no longer listed at the Collection level, because they now differ by satellite.
 
@@ -212,7 +218,7 @@ Next release:
 ]
 ```
 
-### Wavelengths removed from `item_assets`
+#### Wavelengths removed from `item_assets`
 
 For the same reason, the 12 reflectance-band entries in `item_assets` no longer carry `eo:center_wavelength` or `eo:full_width_half_max`. Read them from the Item.
 
@@ -238,7 +244,18 @@ Next release:
 }}
 ```
 
-### Render extension
+#### Spatial extent
+
+The spatial extent's latitude range narrows from ±90° to ±83°, to match the Sentinel-2 orbit.
+
+```diff
+- "bbox": [[-180, -90, 180, 90]]
++ "bbox": [[-180, -83, 180, 83]]
+```
+
+### Non-breaking changes
+
+#### Render extension
 
 There are now seven pre-built visualisations on the collection: `true-color`, `false-color`, `swir`, `agriculture`, `scene-classification`, `cloud-probability` and `snow-probability`.
 
@@ -256,7 +273,7 @@ There are now seven pre-built visualisations on the collection: `true-color`, `f
 }
 ```
 
-### Aggregations
+#### Aggregations
 
 There are now 12 aggregations for STAC API clients: `total_count`, `datetime_min`, `datetime_max`, and frequency distributions of datetime, cloud cover, platform, grid code, sun elevation, sun azimuth, and centroid geohash, geohex and geotile grids.
 
@@ -270,7 +287,7 @@ There are now 12 aggregations for STAC API clients: `total_count`, `datetime_min
 ]
 ```
 
-### SCL classes (Classification extension v2.0.0)
+#### SCL classes (Classification extension v2.0.0)
 
 `item_assets.scl` lists all 12 scene-classification values, each with a name, title and colour hint.
 
@@ -288,7 +305,7 @@ There are now 12 aggregations for STAC API clients: `total_count`, `datetime_min
 }
 ```
 
-### Collection-level `storage:schemes` and a `thumbnail` asset
+#### Collection-level `storage:schemes` and a `thumbnail` asset
 
 The Collection declares the same `earthsearch` storage scheme the Items use, and gains a thumbnail asset with an HTTPS href and an S3 alternate. The Storage v2.0.0, File and Alternate Assets extensions are added to the Collection's `stac_extensions`.
 
@@ -322,15 +339,6 @@ The Collection declares the same `earthsearch` storage scheme the Items use, and
     }
   }
 }
-```
-
-### Spatial extent
-
-The spatial extent's latitude range narrows from ±90° to ±83°, to match the Sentinel-2 orbit.
-
-```diff
-- "bbox": [[-180, -90, 180, 90]]
-+ "bbox": [[-180, -83, 180, 83]]
 ```
 
 ---
